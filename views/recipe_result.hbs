@@ -1,3 +1,50 @@
 <h1>Recipe Results</h1>
 
 {{!-- TODO create HTML and display the recipe information --}}
+
+<h1>Recipe Results</h1>
+
+<p>You entered "{{ userIngredients }}"</p>
+
+{{!-- If canMakeRecipe is true, show the recipe. If it is false, show the reason message instead. --}}
+{{!-- syntax is 
+if (canMakeRecipe) {
+    // show recipe
+} else {
+    // show reason
+} --}}
+{{#if recipeJSON.canMakeRecipe}}
+
+    <p>Here's a recipe using those ingredients</p>
+
+    <h2>{{ recipeJSON.recipeName}}</h2>
+
+    <h2>Description</h2>
+
+    <p>{{ recipeJSON.description }}</p>
+
+    <h3>Ingredients</h3>
+      
+    {{!-- #each loops through the list and makes one <li> per item.
+              "this"    means the current item in the loop. --}}
+    <ul>
+        {{#each recipeJSON.ingredients }}
+            <li>{{ this }}</li>
+        {{/each}}
+    </ul>
+
+    <h3>Instructions</h3>
+    <ul>
+        {{#each recipeJSON.instructions}}
+            <li>{{ this }}</li>
+        {{/each}}
+    </ul>
+    <p>This recipe was made by an AI. Always check for allergies.</p>
+{{else}}
+
+    <h2>Sorry, we couldn't make a recipe</h2>
+    <p>{{ recipeJSON.reason }}</p>
+    <a href="/">Try again</a>
+
+{{/if}}
+
